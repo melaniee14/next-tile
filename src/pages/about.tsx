@@ -1,2 +1,3 @@
-export default function about() {
+export default function Pilot() {
   return null
+}

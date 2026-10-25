@@ -1,2 +1,3 @@
-export default function education() {
+export default function Home() {
   return null
+}
