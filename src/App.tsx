@@ -2,15 +2,17 @@ import './App.css'
 import { Routes, Route } from "react-router-dom";
 import Home from './pages/Home';
 import Pilot from './pages/Pilot';
-import Education from './pages/Education';
-import About from './pages/About'
-import Products from './pages/Products';
+import Education from './pages/education';
+import About from './pages/about'
+import Products from './pages/products';
+import Header from './components/Header';
 
 
 function App() {
 
   return (
     <div id="page">
+      <Header />
       <Routes>
         <Route path="/" element={<Home/>} />
         <Route path="/products" element={<Products/>} />
