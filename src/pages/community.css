@@ -1,0 +1,106 @@
+.community {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 68px 120px 61px;
+  box-sizing: border-box;
+  font-family: 'Roboto', system-ui, sans-serif;
+  color: #000;
+  text-align: left;
+}
+
+.community-hero,
+.community-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 41px;
+}
+
+/* fill the viewport below the 125px header so the hero fits without scrolling */
+.community-hero {
+  align-items: center;
+  min-height: calc(100vh - 125px);
+  padding: 40px 0;
+  box-sizing: border-box;
+}
+
+.community-hero h1 {
+  max-width: 546px;
+  margin: 0;
+  font-size: 61px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.community-hero-tile {
+  position: relative;
+  justify-self: end;
+  height: min(625px, calc(100vh - 125px - 80px));
+  max-width: 100%;
+  aspect-ratio: 635 / 625;
+  border-radius: 30px;
+  background: #d9d9d9;
+}
+
+.community-prongs {
+  position: absolute;
+  display: flex;
+  gap: 10px;
+}
+
+.community-prongs span {
+  border-radius: 12px;
+  background: #b8d0eb;
+}
+
+.community-prongs.left,
+.community-prongs.right {
+  top: 50%;
+  flex-direction: column;
+  transform: translateY(-50%);
+}
+
+.community-prongs.left {
+  left: -28px;
+}
+
+.community-prongs.right {
+  right: -25px;
+}
+
+.community-prongs.left span,
+.community-prongs.right span {
+  width: 66px;
+  height: 28px;
+}
+
+.community-prongs.top,
+.community-prongs.bottom {
+  left: 50%;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.community-prongs.top {
+  top: -27px;
+}
+
+.community-prongs.bottom {
+  bottom: -25px;
+}
+
+.community-prongs.top span,
+.community-prongs.bottom span {
+  width: 28px;
+  height: 67px;
+}
+
+.community-grid {
+  row-gap: 49px;
+  margin-top: 145px;
+}
+
+.community-card {
+  aspect-ratio: 1;
+  border-radius: 30px;
+  background: #d9d9d9;
+}

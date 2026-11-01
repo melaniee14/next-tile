@@ -5,6 +5,7 @@ import Pilot from './pages/Pilot';
 import Education from './pages/education';
 import About from './pages/about'
 import Products from './pages/products';
+import Community from './pages/community';
 import Header from './components/Header';
 
 
@@ -17,6 +18,7 @@ function App() {
         <Route path="/" element={<Home/>} />
         <Route path="/products" element={<Products/>} />
         <Route path="/education" element={<Education/>} />
+        <Route path="/community" element={<Community/>} />
         <Route path="/pilot" element={<Pilot/>} />
         <Route path="/about" element={<About/>} />
       </Routes>
