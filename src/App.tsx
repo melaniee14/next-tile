@@ -5,6 +5,7 @@ import Pilot from './pages/Pilot';
 import Education from './pages/Education';
 import About from './pages/About'
 import Products from './pages/Products';
+import Footer from './Footer';
 
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Route path="/pilot" element={<Pilot/>} />
         <Route path="/about" element={<About/>} />
       </Routes>
+      <Footer/>
     </div>
   )
 }
