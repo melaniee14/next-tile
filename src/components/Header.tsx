@@ -15,28 +15,32 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 export default function Header() {
   return (
     <header className="header">
-      <Link to="/" className="header-logo">
-        <img src={logo} alt="NextTile" />
-      </Link>
+      <div className="header-main">
+        <Link to="/" className="header-logo">
+          <img src={logo} alt="NextTile" />
+        </Link>
 
-      <nav className="header-nav">
-        <ul className="header-pills">
-          {links.map((link) => (
-            <li key={link.to}>
-              <NavLink to={link.to} className={navClass}>
-                {link.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-        <NavLink to="/simulator" className={navClass}>
-          Simulator
-        </NavLink>
-      </nav>
+        <nav className="header-nav">
+          <ul className="header-pills">
+            {links.map((link) => (
+              <li key={link.to}>
+                <NavLink to={link.to} className={navClass}>
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <NavLink to="/simulator" className={navClass}>
+            Simulator
+          </NavLink>
+        </nav>
+      </div>
 
-      <Link to="/pilot" className="header-cta">
-        Request Pilot
-      </Link>
+      <div className="header-actions">
+        <Link to="/pilot" className="header-cta">
+          Request Pilot
+        </Link>
+      </div>
     </header>
   )
 }
