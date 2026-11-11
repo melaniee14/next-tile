@@ -4,7 +4,6 @@ import Home from './pages/Home';
 import Pilot from './pages/Pilot';
 import Education from './pages/Education';
 import About from './pages/About';
-import About from './pages/About'
 import Products from './pages/Products';
 import Footer from './Footer';
 
