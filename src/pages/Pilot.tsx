@@ -1,48 +1,104 @@
+import { useState } from 'react'
 import type { FormEvent } from 'react'
 import './pilot.css'
+import tilesPhoto from '../assets/pilot-prototype-tiles.png'
+import previewsImage from '../assets/pilot-digital-previews.png'
+import supportPhoto from '../assets/pilot-support.png'
 
-const placeholderText =
-  'lorem ipsum dolor sit amet consectetur adipiscing elit aut culpa et quis aliquip nam sint sunt dolor tempore est officia sunt omnis expedita corrupti in atque commodo quos omnis consequatur sunt ut soluta dolore occaecat omnis dolores excepteur aliqua et sit cillum laborum nisi minus occaecat minim sit sunt in'
+type IncludedItem = {
+  title: string
+  body: string
+  image?: string
+  imageAlt: string
+}
 
-const included = ['Item 1', 'Item 2', 'Item 3']
+const included: IncludedItem[] = [
+  {
+    title: 'Prototype Tiles',
+    body: 'LED and controller tiles with connection accessories for exploring circuits, light, and color',
+    image: tilesPhoto,
+    imageAlt: 'NextTile prototype LED and controller tiles',
+  },
+  {
+    title: 'Digital Previews',
+    body: 'Explore our simulator and coding studio as they develop, and share feedback on new features',
+    image: previewsImage,
+    imageAlt: 'NextTile coding studio preview',
+  },
+  {
+    title: 'Support & Collaboration',
+    body: 'Get help with setup and troubleshooting, and share your experience directly with our team',
+    image: supportPhoto,
+    imageAlt: 'Student working on a NextTile activity',
+  },
+]
 
-function Pegs({ side }: { side: 'top' | 'right' | 'bottom' | 'left' }) {
+const faqs = [
+  { question: 'Question 1', answer: 'Answer coming soon.' },
+  { question: 'Question 2', answer: 'Answer coming soon.' },
+]
+
+function ImageIcon() {
   return (
-    <div className={`pilot-pegs pilot-pegs-${side}`}>
-      <span />
-      <span />
-      <span />
-    </div>
+    <svg className="pilot-image-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" />
+      <path d="M21 15l-5-5L5 21" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+function Chevron() {
+  return (
+    <svg className="pilot-faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }
 
 export default function Pilot() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null)
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     // send the form data somewhere
+    event.currentTarget.reset()
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  function scrollToForm() {
+    document.getElementById('pilot-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }
 
   return (
     <div className="pilot">
       <section className="pilot-hero">
-        <div className="pilot-tile">
-          <Pegs side="top" />
-          <Pegs side="right" />
-          <Pegs side="bottom" />
-          <Pegs side="left" />
-        </div>
+        <div className="pilot-hero-image" aria-hidden="true" />
         <div className="pilot-hero-text">
           <h1>Our Pilot Program</h1>
-          <p>{placeholderText}</p>
+          <p>
+            We&rsquo;re partnering with educators to explore hands-on learning with NextTile for
+            grades 4-8. Try our prototypes
+          </p>
+          <button type="button" className="pilot-button" onClick={scrollToForm}>
+            Contact Us
+          </button>
         </div>
       </section>
 
       <section className="pilot-included">
         <h2>What&rsquo;s Included</h2>
-        <p>{placeholderText}</p>
         <div className="pilot-included-grid">
           {included.map((item) => (
-            <div key={item} className="pilot-included-card" />
+            <article key={item.title} className="pilot-card">
+              <div className="pilot-card-image">
+                {item.image ? <img src={item.image} alt={item.imageAlt} /> : <ImageIcon />}
+              </div>
+              <div className="pilot-card-body">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            </article>
           ))}
         </div>
       </section>
@@ -50,18 +106,39 @@ export default function Pilot() {
       <section className="pilot-contact">
         <h2>Contact Us</h2>
         <div className="pilot-contact-band">
-          <form className="pilot-form" onSubmit={handleSubmit}>
+          <form id="pilot-form" className="pilot-form" onSubmit={handleSubmit}>
             <input type="text" name="name" placeholder="Name" aria-label="Name" required />
             <input type="email" name="email" placeholder="Email" aria-label="Email" required />
             <input type="text" name="school" placeholder="School" aria-label="School" required />
             <textarea name="message" placeholder="Message (Optional)" aria-label="Message" rows={4} />
-            <button type="submit">Submit</button>
+            <button type="submit" className="pilot-submit">
+              Submit
+            </button>
           </form>
         </div>
       </section>
 
       <section className="pilot-faq">
         <h2>Frequently Asked Questions</h2>
+        <div className="pilot-faq-list">
+          {faqs.map((faq, index) => {
+            const isOpen = openFaq === index
+            return (
+              <div key={faq.question} className={`pilot-faq-item${isOpen ? ' is-open' : ''}`}>
+                <button
+                  type="button"
+                  className="pilot-faq-question"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenFaq(isOpen ? null : index)}
+                >
+                  <span>{faq.question}</span>
+                  <Chevron />
+                </button>
+                {isOpen && <p className="pilot-faq-answer">{faq.answer}</p>}
+              </div>
+            )
+          })}
+        </div>
       </section>
     </div>
   )
