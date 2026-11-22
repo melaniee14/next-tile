@@ -7,7 +7,7 @@ import About from './pages/about'
 import Products from './pages/products';
 import Community from './pages/community';
 import Header from './components/Header';
-
+import Footer from './Footer';
 
 function App() {
 
@@ -22,6 +22,8 @@ function App() {
         <Route path="/pilot" element={<Pilot/>} />
         <Route path="/about" element={<About/>} />
       </Routes>
+      <Footer/>
+
     </div>
   )
 }
