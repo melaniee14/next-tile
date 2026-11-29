@@ -1,38 +1,23 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import './products.css'
-
-const placeholderText = 'lorem ipsum dolor sit amet consectetur adipiscing elit aut culpa et'
-
-type Product = {
-  name: string
-  summary: string
-  image?: string
-}
-
-const currentProducts: Product[] = [
-  { name: 'Starter Kit', summary: placeholderText },
-  { name: 'LED Tile', summary: placeholderText },
-  { name: 'Controller Tile', summary: placeholderText },
-]
-
-const comingSoonProducts: Product[] = [
-  { name: 'Tile', summary: placeholderText },
-  { name: 'Tile', summary: placeholderText },
-  { name: 'Tile', summary: placeholderText },
-]
+import { comingSoonProducts, currentProducts } from './productData'
+import type { Product } from './productData'
 
 function ProductCard({ product }: { product: Product }) {
   return (
-    <div className="product-card">
+    <article className="product-card">
       <div className="product-card-image">
-        {product.image && <img src={product.image} alt={product.name} />}
+        <img src={product.image} alt={product.name} />
       </div>
       <div className="product-card-body">
         <h2>{product.name}</h2>
         <p>{product.summary}</p>
-        <span className="product-card-oval" />
+        <Link to={`/products/${product.slug}`} className="product-card-link">
+          Learn More
+        </Link>
       </div>
-    </div>
+    </article>
   )
 }
 
@@ -42,9 +27,11 @@ export default function Products() {
 
   return (
     <section className="products">
-      <div className="products-tabs">
+      <div className="products-tabs" role="tablist">
         <button
           type="button"
+          role="tab"
+          aria-selected={tab === 'current'}
           className={tab === 'current' ? 'products-tab active' : 'products-tab'}
           onClick={() => setTab('current')}
         >
@@ -52,6 +39,8 @@ export default function Products() {
         </button>
         <button
           type="button"
+          role="tab"
+          aria-selected={tab === 'coming-soon'}
           className={tab === 'coming-soon' ? 'products-tab active' : 'products-tab'}
           onClick={() => setTab('coming-soon')}
         >
@@ -60,8 +49,8 @@ export default function Products() {
       </div>
 
       <div className="products-grid">
-        {products.map((product, i) => (
-          <ProductCard key={`${tab}-${i}`} product={product} />
+        {products.map((product) => (
+          <ProductCard key={`${tab}-${product.slug}`} product={product} />
         ))}
       </div>
     </section>

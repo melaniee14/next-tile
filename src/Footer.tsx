@@ -26,7 +26,7 @@ const navColumns = [
   {
     title: 'Learn',
     links: [
-      { label: 'Studio', to: '/education' },
+      { label: 'Studio', to: '/simulator' },
       { label: 'Education', to: '/education' },
     ],
   },

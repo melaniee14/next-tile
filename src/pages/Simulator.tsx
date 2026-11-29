@@ -1,7 +1,9 @@
+import { Link } from 'react-router-dom'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import './simulator.css'
 import logo from '../assets/logo-black.svg'
 import mascot from '../assets/mascot.png'
+import Footer from '../Footer'
 import { BLOCKS, GRID_SIZE, Step, cloneSteps, countSteps, createStep } from '../simulator/blocks'
 import { BlockPalette, BlockWorkspace } from '../simulator/BlockEditor'
 import { PythonEditor } from '../simulator/PythonEditor'
@@ -102,7 +104,9 @@ type TopBarProps = {
 function TopBar({ view, onToggleLibrary, fileName, onFileNameChange, fileMenu, viewMenu, hub, hubBusy, onConnectHub }: TopBarProps) {
   return (
     <header className="sim-topbar">
-      <img src={logo} alt="NextTile" className="sim-logo" />
+      <Link to="/" aria-label="NextTile home">
+        <img src={logo} alt="NextTile" className="sim-logo" />
+      </Link>
       {view === 'editor' && (
         <input
           className="sim-filename"
@@ -620,6 +624,7 @@ export default function Simulator() {
         onConnectHub={toggleHub}
       />
       {view === 'library' ? (
+        <>
         <LibraryView
           files={savedFiles}
           onOpen={openFile}
@@ -629,6 +634,8 @@ export default function Simulator() {
             setSavedFiles(listFiles())
           }}
         />
+        <Footer />
+        </>
       ) : (
       <main className="sim-main">
         <CodePanel

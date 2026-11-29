@@ -165,6 +165,34 @@
   object-position: 37% 34%;
 }
 
+.tile-explanation {
+  display: flex;
+  height: 136px;
+  width: 668px;
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+}
+
+.tile-explanation h2 {
+  font-family: Lexend;
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 20px; /* 62.5% */
+  letter-spacing: 0.1px;
+}
+
+.tile-explanation p {
+  font-family: Lexend;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px; /* 171.429% */
+  letter-spacing: 0.15px;
+}
+
 .green-background-text {
   display: flex;
   flex-direction: column;
@@ -193,7 +221,9 @@
 
 .video {
   display: block;
-  width: 100%;
+  width: 80%;
+  border-radius: 32px;
+  align-items: center;
 }
 
 .all-products {

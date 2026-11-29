@@ -16,6 +16,17 @@ wait(1)
 tile.off()`,
   },
   {
+    // Matches the "Light Up a Color Pattern" lesson plan on the Education page.
+    name: 'Light Up a Color Pattern',
+    description: 'Lesson plan: a red-and-blue blink pattern.',
+    source: `tile.set_color("blue")
+wait(1)
+for i in range(5):
+    tile.blink("red", 1)
+    tile.blink("blue", 1)
+tile.off()`,
+  },
+  {
     name: 'Traffic Light',
     description: 'Red, yellow, green, on repeat.',
     source: `for i in range(3):
