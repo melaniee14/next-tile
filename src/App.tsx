@@ -5,6 +5,7 @@ import Pilot from './pages/Pilot';
 import Education from './pages/Education';
 import About from './pages/About';
 import Products from './pages/Products';
+import Simulator from './pages/Simulator';
 import Footer from './Footer';
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Route path="/education" element={<Education/>} />
         <Route path="/pilot" element={<Pilot/>} />
         <Route path="/about" element={<About/>} />
+        <Route path="/simulator" element={<Simulator/>} />
       </Routes>
       <Footer/>
 
