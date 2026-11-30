@@ -4,6 +4,7 @@ import './pilot.css'
 import tilesPhoto from '../assets/pilot-prototype-tiles.png'
 import previewsImage from '../assets/pilot-digital-previews.png'
 import supportPhoto from '../assets/pilot-support.png'
+import heroPhoto from '../assets/pilot-hero.png'
 
 type IncludedItem = {
   title: string
@@ -34,8 +35,8 @@ const included: IncludedItem[] = [
 ]
 
 const faqs = [
-  { question: 'Question 1', answer: 'Answer coming soon.' },
-  { question: 'Question 2', answer: 'Answer coming soon.' },
+  { question: 'Who is the pilot program for?', answer: 'Answer coming soon.' },
+  { question: 'What happens after I submit a request?', answer: 'Answer coming soon.' },
 ]
 
 function ImageIcon() {
@@ -51,7 +52,7 @@ function ImageIcon() {
 function Chevron() {
   return (
     <svg className="pilot-faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M7 4l13 8-13 8z" fill="currentColor" />
     </svg>
   )
 }
@@ -73,12 +74,17 @@ export default function Pilot() {
   return (
     <div className="pilot">
       <section className="pilot-hero">
-        <div className="pilot-hero-image" aria-hidden="true" />
+        <img
+          className="pilot-hero-image"
+          src={heroPhoto}
+          alt="Students connecting NextTile prototype tiles on a classroom table"
+        />
         <div className="pilot-hero-text">
           <h1>Our Pilot Program</h1>
           <p>
             We&rsquo;re partnering with educators to explore hands-on learning with NextTile for
-            grades 4-8. Try our prototypes
+            grades 4-8. Try our prototypes, share classroom feedback, and help shape the tiles, tools,
+            and learning experiences we build next.
           </p>
           <button type="button" className="pilot-button" onClick={scrollToForm}>
             Contact Us
