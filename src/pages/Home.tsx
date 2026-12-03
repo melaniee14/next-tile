@@ -89,11 +89,6 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="tile-explanation">
-        <h2>How the Tiles Work</h2>
-        <p>{placeholder}</p>
-      </div>
-
       <div className="purple-background">
         <div className="columns">
           {homeColumns.map((column) => (
