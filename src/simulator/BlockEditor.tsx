@@ -1,4 +1,5 @@
-import { DragEvent, useState } from 'react'
+import { DragEvent, createContext, useContext, useState } from 'react'
+import { COLORS, COLOR_LIST } from './tilescript'
 import {
   BLOCKS,
   BLOCK_BY_KIND,
@@ -20,7 +21,11 @@ const MOVE_BLOCK = 'application/x-nexttile-step'
 type Props = {
   steps: Step[]
   onChange: (steps: Step[]) => void
+  /** Tile numbers offered in tile pickers go from 1 to this. */
+  tileCount: number
 }
+
+const TileCount = createContext(4)
 
 /* ---------- Palette ---------- */
 
@@ -30,7 +35,7 @@ export function BlockPalette({ onAdd }: { onAdd: (kind: string) => void }) {
       {CATEGORIES.map((category) => (
         <section key={category.name} className="sim-palette-group">
           <h3>{category.name}</h3>
-          {BLOCKS.filter((b) => b.variant === category.variant).map((block) => (
+          {BLOCKS.filter((b) => b.category === category.name).map((block) => (
             <button
               key={block.kind}
               type="button"
@@ -54,7 +59,7 @@ export function BlockPalette({ onAdd }: { onAdd: (kind: string) => void }) {
 
 /* ---------- Workspace ---------- */
 
-export function BlockWorkspace({ steps, onChange }: Props) {
+export function BlockWorkspace({ steps, onChange, tileCount }: Props) {
   const handleDrop = (e: DragEvent, target: Location) => {
     e.preventDefault()
     e.stopPropagation()
@@ -71,6 +76,7 @@ export function BlockWorkspace({ steps, onChange }: Props) {
   }
 
   return (
+    <TileCount.Provider value={tileCount}>
     <div
       className="sim-workspace"
       onDragOver={(e) => e.preventDefault()}
@@ -86,6 +92,7 @@ export function BlockWorkspace({ steps, onChange }: Props) {
         <StepList steps={steps} parentId={null} ctx={ctx} />
       )}
     </div>
+    </TileCount.Provider>
   )
 }
 
@@ -138,7 +145,7 @@ function StepView({ step, ctx }: { step: Step; ctx: ListContext }) {
         className="sim-step-row"
         draggable
         onDragStart={(e) => {
-          if ((e.target as HTMLElement).tagName === 'INPUT') return e.preventDefault()
+          if (['INPUT', 'SELECT'].includes((e.target as HTMLElement).tagName)) return e.preventDefault()
           e.stopPropagation()
           e.dataTransfer.setData(MOVE_BLOCK, step.id)
           e.dataTransfer.effectAllowed = 'move'
@@ -167,37 +174,72 @@ function StepView({ step, ctx }: { step: Step; ctx: ListContext }) {
   )
 }
 
+const swatch = (c: string) => {
+  if (c === 'random') return 'conic-gradient(red, yellow, lime, cyan, blue, magenta, red)'
+  if (c === 'off' || c === 'black') return '#2b313a'
+  const rgb = c[0] === '#' ? [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)] : COLORS[c]
+  return rgb ? `rgb(${rgb.join(',')})` : '#fff'
+}
+
 function ParamInput({ def, value, onChange }: { def: ParamDef; value: ParamValue; onChange: (v: ParamValue) => void }) {
-  if (def.type === 'color') {
+  const tileCount = useContext(TileCount)
+  if (def.type === 'tile') {
+    const v = String(value)
+    const n = Math.max(tileCount, parseInt(v, 10) || 0)
     return (
-      <input
-        type="color"
-        className="sim-param sim-param-color"
-        aria-label={def.name}
-        value={String(value)}
-        onChange={(e) => onChange(e.target.value)}
-      />
+      <select className="sim-param sim-param-select" aria-label="tile" value={v} onChange={(e) => onChange(e.target.value)}>
+        {!def.noAll && <option value="all">all tiles</option>}
+        {Array.from({ length: n }, (_, i) => (
+          <option key={i} value={String(i + 1)}>tile {i + 1}</option>
+        ))}
+      </select>
+    )
+  }
+  if (def.type === 'color') {
+    const v = String(value)
+    const options = [...COLOR_LIST, 'random']
+    if (!options.includes(v)) options.push(v)
+    return (
+      <span className="sim-param-color-wrap">
+        <span className="sim-swatch" style={{ background: swatch(v) }} aria-hidden />
+        <select className="sim-param sim-param-select" aria-label="colour" value={v} onChange={(e) => onChange(e.target.value)}>
+          {options.map((c) => (
+            <option key={c} value={c}>{c}</option>
+          ))}
+        </select>
+      </span>
+    )
+  }
+  if (def.type === 'unit') {
+    return (
+      <select className="sim-param sim-param-select" aria-label="unit" value={String(value)} onChange={(e) => onChange(e.target.value)}>
+        <option value="s">seconds</option>
+        <option value="ms">ms</option>
+      </select>
     )
   }
   if (def.type === 'number') {
     return (
-      <input
-        type="number"
-        className="sim-param sim-param-number"
-        aria-label={def.name}
-        min={def.min}
-        max={def.max}
-        step={def.step}
-        value={value}
-        onChange={(e) => onChange(e.target.value === '' ? def.default : Number(e.target.value))}
-        onBlur={(e) => {
-          // Keep values inside the allowed range.
-          let n = Number(e.target.value)
-          if (def.min !== undefined) n = Math.max(def.min, n)
-          if (def.max !== undefined) n = Math.min(def.max, n)
-          if (n !== value) onChange(n)
-        }}
-      />
+      <>
+        <input
+          type="number"
+          className="sim-param sim-param-number"
+          aria-label={def.name}
+          min={def.min}
+          max={def.max}
+          step={def.step}
+          value={value}
+          onChange={(e) => onChange(e.target.value === '' ? (def.min ?? 0) : Number(e.target.value))}
+          onBlur={(e) => {
+            // Keep values inside the allowed range.
+            let n = Number(e.target.value)
+            if (def.min !== undefined) n = Math.max(def.min, n)
+            if (def.max !== undefined) n = Math.min(def.max, n)
+            if (n !== value) onChange(n)
+          }}
+        />
+        {def.suffix && <span className="sim-param-suffix">{def.suffix}</span>}
+      </>
     )
   }
   return (
