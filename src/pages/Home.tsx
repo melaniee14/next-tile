@@ -1,6 +1,7 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import "./Home.css"
-import hero from '../assets/hero.png'
+import hero from '../assets/hero.jpg'
 import tile from '../assets/tile.png'
 import animation from '../assets/animation-h264.mp4'
 import starterKit from '../assets/starter-kit.svg'
@@ -45,24 +46,32 @@ const placeholder = ['lorem ipsum dolor sit amet consectetur adipiscing elit aut
 const classroomPhotos = [1, 2, 3]
 
 export default function Home() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  // Play the video only while at least half of it is on screen
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const observer = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? video.play() : video.pause()),
+      { threshold: 0.5 }
+    )
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
       <div className="hero">
         <img className="hero-image" src={hero} alt="" />
+        <div className="hero-overlay" />
         <div className="hero-content">
           <h1>Building tomorrow’s innovators, one tile at a time.</h1>
           <Link to="/products" className="green-button hero-button">Learn More</Link>
         </div>
       </div>
 
-      <div className="columns">
-        {homeColumns.map((column) => (
-          <div key={column.title} className="home-column">
-            <h2>{column.title}</h2>
-            <p>{column.info}</p>
-          </div>
-        ))}
-      </div>
+  
 
       <div className="green-background">
         <div className="tile-and-text">
@@ -75,7 +84,7 @@ export default function Home() {
               Modular Magnetic tiles that bring electronics to life. Snap them together,
               build circuits, and explore coding as your ideas grow.
             </p>
-            <Link to="/products" className="green-button-outline">Explore Tiles</Link>
+            <Link to="/products" className="button-outline-only">Explore Tiles</Link>
           </div>
         </div>
       </div>
@@ -85,7 +94,27 @@ export default function Home() {
         <p>{placeholder}</p>
       </div>
 
-      <video className="video" src={animation} autoPlay muted loop playsInline />
+      <div className="purple-background">
+        <div className="columns">
+          {homeColumns.map((column) => (
+            <div key={column.title} className="home-column">
+              <h2>{column.title}</h2>
+              <p>{column.info}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="tile-explanation">
+        <h2>How the Tiles Work</h2>
+        <p>
+          Watch this short animation to see how NextTile’s magnetic connections work. Snap an
+          LED tile to a controller tile to build your first circuit, then use simple coding
+          blocks to change colors and create blinking patterns.
+        </p>
+      </div>
+
+      <video ref={videoRef} className="video" src={animation} muted loop playsInline />
 
       <div className="all-products">
         {tileCards.map((tile) => (
