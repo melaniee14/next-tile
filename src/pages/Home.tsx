@@ -40,6 +40,8 @@ const tileCards = [
   },
 ]
 
+const placeholder = ['lorem ipsum dolor sit amet consectetur adipiscing elit aut culpa et quis aliquip nam sint sunt dolor tempore est officia sunt omnis expedita corrupti in atque commodo quos omnis consequatur sunt ut soluta dolore occaecat omnis dolores excepteur aliqua et sit cillum laborum nisi minus occaecat minim sit sunt in']
+
 const classroomPhotos = [1, 2, 3]
 
 export default function Home() {
@@ -76,6 +78,11 @@ export default function Home() {
             <Link to="/products" className="green-button-outline">Explore Tiles</Link>
           </div>
         </div>
+      </div>
+
+      <div className="tile-explanation">
+        <h2>How the Tiles Work</h2>
+        <p>{placeholder}</p>
       </div>
 
       <video className="video" src={animation} autoPlay muted loop playsInline />
