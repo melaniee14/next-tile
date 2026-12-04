@@ -1,7 +1,7 @@
 .header {
   display: flex;
   justify-content: space-between;
-  padding: 37px 80px 30px 82px;
+  padding: 27px 75px 30px 59px;
   background: #fff;
   font-family: 'Inter', system-ui, sans-serif;
   text-align: left;
@@ -10,18 +10,16 @@
 .header-main {
   display: flex;
   align-items: center;
-  gap: 47px;
+  gap: 94px;
 }
 
 .header-logo {
   flex-shrink: 0;
-  width: 153px;
+  height: 52px;
 }
 
 .header-logo img {
   display: block;
-  width: 100%;
-  height: auto;
 }
 
 .header-nav {
@@ -94,7 +92,12 @@
   }
 
   .header-logo {
+    height: auto;
+  }
+
+  .header-logo img {
     width: 120px;
+    height: auto;
   }
 
   .header-nav {
