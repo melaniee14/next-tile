@@ -31,7 +31,7 @@ export default function Header() {
             ))}
           </ul>
           <NavLink to="/simulator" className={navClass}>
-            Simulator
+            Studio
           </NavLink>
         </nav>
       </div>
