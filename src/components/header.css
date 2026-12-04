@@ -25,12 +25,12 @@
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 23px;
+  gap: 37px;
 }
 
 .header-pills {
   display: flex;
-  gap: 8px;
+  gap: 37px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -40,6 +40,7 @@
   display: block;
   padding: 8px;
   border-radius: 8px;
+  font-family: 'Lexend', system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1;
@@ -53,7 +54,7 @@
 }
 
 .header-pill.active {
-  background: #f5f5f5;
+  background: var(--pale-yellow, #FFFDB9);
 }
 
 .header-cta {
