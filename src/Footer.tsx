@@ -2,9 +2,9 @@ import { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import './Footer.css'
 import logo from './assets/logo.svg'
+import linkedin from './assets/linkedin.svg'
+import x from './assets/x.svg'
 import instagram from './assets/instagram.svg'
-import facebook from './assets/facebook.svg'
-import mail from './assets/mail.svg'
 
 const navColumns = [
   {
@@ -33,9 +33,9 @@ const navColumns = [
 ]
 
 const socials = [
+  { label: 'LinkedIn', icon: linkedin, href: '#' },
+  { label: 'X', icon: x, href: '#' },
   { label: 'Instagram', icon: instagram, href: 'https://www.instagram.com/getnexttile' },
-  { label: 'Facebook', icon: facebook, href: '#' },
-  { label: 'Email', icon: mail, href: 'mailto:' },
 ]
 
 export default function Footer() {
