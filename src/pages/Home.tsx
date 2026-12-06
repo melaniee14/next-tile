@@ -4,9 +4,9 @@ import "./Home.css"
 import hero from '../assets/hero.jpg'
 import tile from '../assets/tile.png'
 import animation from '../assets/animation-h264.mp4'
-import starterKit from '../assets/starter-kit.svg'
-import ledTile from '../assets/led-tile.svg'
-import controllerTile from '../assets/controller-tile.svg'
+import starterKit from '../assets/starter-kit.jpg'
+import ledTile from '../assets/led-tile.png'
+import controllerTile from '../assets/controller-tile.png'
 
 const homeColumns = [
   {
@@ -26,6 +26,8 @@ const homeColumns = [
 const tileCards = [
   {
     image: starterKit,
+    // The hi-fi crops this photo tighter than a plain cover fit
+    imageClass: 'home-card-image-zoom',
     title: 'Starter Kit',
     info: 'Start exploring electronics with a collection of magnetic tiles designed for hands-on circuit building and coding.'
   },
@@ -114,7 +116,9 @@ export default function Home() {
       <div className="all-products">
         {tileCards.map((tile) => (
           <div key={tile.title} className="home-card">
-            <img src={tile.image} alt={tile.title} />
+            <div className="home-card-image">
+              <img className={tile.imageClass} src={tile.image} alt={tile.title} />
+            </div>
             <div className="home-card-text">
               <h3>{tile.title}</h3>
               <p>{tile.info}</p>
