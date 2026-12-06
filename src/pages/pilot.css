@@ -97,6 +97,7 @@
   aspect-ratio: 1;
   border-radius: 32px;
   object-fit: cover;
+  object-position: 32% center;
 }
 
 .pilot-hero-text {
@@ -194,6 +195,10 @@
 }
 
 /* Contact */
+
+.pilot-contact {
+  scroll-margin-top: 24px;
+}
 
 .pilot-contact h2 {
   padding-bottom: 32px;

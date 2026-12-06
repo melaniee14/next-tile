@@ -51,7 +51,7 @@ export default function Footer() {
           <Link to="/" aria-label="home">
             <img src={logo} alt="NextTile" />
           </Link>
-          <Link to="/pilot" className="request-pilot">
+          <Link to="/pilot#contact" className="request-pilot">
             Request Pilot
           </Link>
         </div>

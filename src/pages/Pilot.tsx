@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import type { FormEvent } from 'react'
 import './pilot.css'
-import tilesPhoto from '../assets/pilot-prototype-tiles.png'
+import tilesPhoto from '../assets/pilot-prototype-tiles.jpg'
 import previewsImage from '../assets/pilot-digital-previews.png'
 import supportPhoto from '../assets/pilot-support.png'
-import heroPhoto from '../assets/pilot-hero.png'
+import heroPhoto from '../assets/pilot-hero.jpg'
 
 type IncludedItem = {
   title: string
@@ -18,7 +19,7 @@ const included: IncludedItem[] = [
     title: 'Prototype Tiles',
     body: 'LED and controller tiles with connection accessories for exploring circuits, light, and color',
     image: tilesPhoto,
-    imageAlt: 'NextTile prototype LED and controller tiles',
+    imageAlt: 'NextTile prototype controller tile lit up on a stack of tiles',
   },
   {
     title: 'Digital Previews',
@@ -59,6 +60,16 @@ function Chevron() {
 
 export default function Pilot() {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
+  const location = useLocation()
+
+  // "Request Pilot" links elsewhere point to /pilot#contact; router navigation doesn't scroll to hashes on its own
+  useEffect(() => {
+    if (location.hash !== '#contact') return
+    const frame = requestAnimationFrame(() => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [location.hash, location.key])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -77,7 +88,7 @@ export default function Pilot() {
         <img
           className="pilot-hero-image"
           src={heroPhoto}
-          alt="Students connecting NextTile prototype tiles on a classroom table"
+          alt="Laptop running the NextTile coding studio beside NextTile kits"
         />
         <div className="pilot-hero-text">
           <h1>Our Pilot Program</h1>
@@ -109,7 +120,7 @@ export default function Pilot() {
         </div>
       </section>
 
-      <section className="pilot-contact">
+      <section id="contact" className="pilot-contact">
         <h2>Contact Us</h2>
         <div className="pilot-contact-band">
           <form id="pilot-form" className="pilot-form" onSubmit={handleSubmit}>

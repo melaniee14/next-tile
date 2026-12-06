@@ -37,7 +37,7 @@ export default function Header() {
       </div>
 
       <div className="header-actions">
-        <Link to="/pilot" className="header-cta">
+        <Link to="/pilot#contact" className="header-cta">
           Request Pilot
         </Link>
       </div>
