@@ -7,6 +7,7 @@ import starterKit from '../assets/starter-kit.svg'
 import ledTile from '../assets/led-tile.svg'
 import controllerTile from '../assets/controller-tile.svg'
 
+// hello
 const homeColumns = [
   {
     title: 'Learn By Building',

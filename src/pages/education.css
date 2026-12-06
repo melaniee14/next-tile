@@ -1,0 +1,226 @@
+
+.placeholder {
+  background: #d9d9d9;
+  border-radius: 20px;
+}
+
+.education-heading {
+color: #000;
+font-family: Alexandria;
+font-size: 64px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+}
+
+.education-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+width: 1440px;
+height: 640px;
+background: var(--light-purple, #E7C3F7);}
+
+.education-hero-text {
+  flex: 1;
+}
+
+.education-hero-text  {
+  color: #000;
+font-family: Lexend;
+font-size: 30px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+}
+
+
+.education-hero-image {
+  width: 360px;
+  height: 240px;
+  object-fit: cover;
+}
+
+.getting-started {
+  padding: 91px;
+}
+
+.getting-started-cards {
+ display: flex;
+height: 558px;
+padding: 0 35px 31px 35px;
+flex-direction: column;
+justify-content: flex-end;
+align-items: center;
+gap: 11px;
+flex: 1 0 0;
+}
+
+.education-card {
+ display: flex;
+width: 1249px;
+align-items: center;
+gap: 91px;
+box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.education-card-image {
+ border-radius: 28px;
+background: var(--light-green, #80E9C1);
+}
+
+.education-card-text {
+display: flex;
+height: 77px;
+flex-direction: column;
+justify-content: center;
+flex-shrink: 0;
+align-self: stretch;
+color: #000;
+text-align: center;
+font-family: Lexend;
+font-size: 40px;
+font-style: normal;
+font-weight: 400;
+line-height: var(--Static-Display-Large-Line-Height, 64px); /* 160% */
+letter-spacing: var(--Static-Display-Large-Tracking, -0.25px);
+}
+
+.steps {
+display: flex;
+width: 429px;
+height: 263px;
+flex-direction: column;
+justify-content: center;
+color: #000;
+font-family: Lexend;
+font-size: 32px;
+font-style: normal;
+font-weight: 400;
+line-height: 40px; /* 125% */
+letter-spacing: -0.25px;
+}
+
+
+.step-text {
+color: #000;
+font-family: Lexend;
+font-size: 30px;
+font-style: normal;
+font-weight: 600;
+line-height: 64px;
+letter-spacing: -0.25px;
+}
+
+/* ---------- Studio ---------- */
+.studio {
+ display: flex;
+width: 1165px;
+height: 593px;
+align-items: center;
+gap: 64px;
+}
+
+.studio-Coming soon {
+display: flex;
+width: 613px;
+height: 82px;
+flex-direction: column;
+justify-content: center;
+color: #000;
+font-family: Lexend;
+font-size: 24px;
+font-style: normal;
+font-weight: 400;
+line-height: 40px; /* 166.667% */
+letter-spacing: 0.1px;
+}
+
+.studio-header {
+display: flex;
+width: 475px;
+flex-direction: column;
+justify-content: flex-end;
+align-self: stretch;
+color: #000;
+font-family: Lexend;
+font-size: 32px;
+font-style: normal;
+font-weight: 700;
+line-height: 40px; /* 125% */
+letter-spacing: 0.1px;
+}
+
+.studio-body {
+height: 136px;
+align-self: stretch;
+color: #000;
+/* Body */
+font-family: Lexend;
+font-size: 16px;
+font-style: normal;
+font-weight: 500;
+line-height: 24px; /* 150% */
+letter-spacing: 0.15px;
+}
+
+.studio-image {
+width: 581px;
+height: 581.04px;
+flex-shrink: 0;
+}
+
+.studio-button {
+width: 581px;
+height: 581.04px;
+flex-shrink: 0;
+display: flex;
+padding: 21px 23px;
+justify-content: center;
+align-items: center;
+gap: 10px;
+border-radius: 10px;
+background: var(--light-green, #80E9C1);
+}
+
+
+/* ---------- Pilot ---------- */
+.education-pilot {
+ display: flex;
+width: 1273px;
+align-items: center;
+gap: 48px;
+}
+
+.education-pilot-image {
+width: 581px;
+height: 581.04px;
+flex-shrink: 0;
+}
+
+.education-pilot-text {
+display: flex;
+width: 855px;
+flex-direction: column;
+justify-content: center;
+align-self: stretch;
+color: #000;
+/* H3 */
+font-family: Lexend;
+font-size: 32px;
+font-style: normal;
+font-weight: 700;
+line-height: 20px; /* 62.5% */
+letter-spacing: 0.1px;
+
+}
+
+@media (max-width: 768px) {
+  .education-hero,
+  .getting-started-cards,
+  .steps,
+  .studio,
+  .education-pilot {
+    flex-direction: column;
+  }
+}
