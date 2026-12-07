@@ -33,8 +33,8 @@ const navColumns = [
 ]
 
 const socials = [
-  { label: 'LinkedIn', icon: linkedin, href: '#' },
-  { label: 'X', icon: x, href: '#' },
+  { label: 'LinkedIn', icon: linkedin, href: 'https://www.linkedin.com/company/nexttile/' },
+  { label: 'X', icon: x, href: 'https://x.com/nexttile' },
   { label: 'Instagram', icon: instagram, href: 'https://www.instagram.com/getnexttile' },
 ]
 
