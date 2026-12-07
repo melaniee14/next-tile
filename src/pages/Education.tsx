@@ -1,6 +1,7 @@
 
 import React from 'react'
 import "./Education.css" 
+import { Link } from 'react-router-dom'
 
 //  add images to assets 
 // import educationHero from '../assets/education-hero.png'
