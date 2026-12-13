@@ -76,7 +76,6 @@ export default function About() {
       <section className="about-partners">
         <h2 className="about-heading">Community Partners</h2>
         <div className="partner-carousel">
-          {/* The list is repeated so the loop has no gap; the copy is hidden from screen readers */}
           <div className="partner-track">
             {[0, 1].map((copy) =>
               partners.map((partner) => (
