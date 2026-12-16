@@ -1,10 +1,11 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../assets/header-logo.svg'
 import './header.css'
 
-const links = [
+// `section` lists other routes that belong under a nav item, so it stays highlighted there.
+const links: { label: string; to: string; section?: string[] }[] = [
   { label: 'Products', to: '/products' },
-  { label: 'Education', to: '/education' },
+  { label: 'Education', to: '/education', section: ['/lesson-plans'] },
   { label: 'Community', to: '/community' },
   { label: 'About', to: '/about' },
 ]
@@ -13,6 +14,8 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? 'header-pill active' : 'header-pill'
 
 export default function Header() {
+  const { pathname } = useLocation()
+
   return (
     <header className="header">
       <div className="header-main">
@@ -24,7 +27,12 @@ export default function Header() {
           <ul className="header-pills">
             {links.map((link) => (
               <li key={link.to}>
-                <NavLink to={link.to} className={navClass}>
+                <NavLink
+                  to={link.to}
+                  className={({ isActive }) =>
+                    navClass({ isActive: isActive || !!link.section?.some((path) => pathname.startsWith(path)) })
+                  }
+                >
                   {link.label}
                 </NavLink>
               </li>
