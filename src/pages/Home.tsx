@@ -161,7 +161,7 @@ export default function Home() {
 
       <div className="final-cta">
         <h2 className="home-heading">Try it for your classroom!</h2>
-        <Link to="/pilot" className="green-button">Request Pilot</Link>
+        <Link to="/pilot#contact" className="green-button">Request Pilot</Link>
         <br />
       </div>
     </>
