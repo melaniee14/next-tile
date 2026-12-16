@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
-import logo from '../assets/nexttile-logo.png'
+import logo from '../assets/header-logo.svg'
 import './header.css'
 
 const links = [

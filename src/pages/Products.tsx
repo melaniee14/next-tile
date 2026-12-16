@@ -6,18 +6,16 @@ import type { Product } from './productData'
 
 function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="product-card">
-      <div className="product-card-image">
+    <Link to={`/products/${product.slug}`} className="product-card">
+      <div className={`product-card-image${product.imageFit === 'contain' ? ' is-contain' : ''}`}>
         <img src={product.image} alt={product.name} />
       </div>
       <div className="product-card-body">
         <h2>{product.name}</h2>
         <p>{product.summary}</p>
-        <Link to={`/products/${product.slug}`} className="product-card-link">
-          Learn More
-        </Link>
+        <span className="product-card-link">Learn More</span>
       </div>
-    </article>
+    </Link>
   )
 }
 

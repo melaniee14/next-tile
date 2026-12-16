@@ -1,18 +1,18 @@
-import starterKitImage from '../assets/product-starter-kit.png'
+import starterKitImage from '../assets/product-starter-kit.jpg'
 import ledTileImage from '../assets/product-led-tile.png'
 import controllerTileImage from '../assets/product-controller-tile.png'
-import starterKitDetailImage from '../assets/product-starter-kit-detail.png'
 
 export type Product = {
   slug: string
   name: string
   summary: string
   image: string
+  // 'contain' for cut-out illustrations that sit on the card colour; photos default to 'cover'
+  imageFit?: 'cover' | 'contain'
   // Detail page fields
   price?: string
   tag?: string
   description?: string
-  detailImage?: string
 }
 
 export const currentProducts: Product[] = [
@@ -22,7 +22,6 @@ export const currentProducts: Product[] = [
     summary:
       'Start exploring electronics with a collection of magnetic tiles designed for hands-on circuit building and coding.',
     image: starterKitImage,
-    detailImage: starterKitDetailImage,
     price: '$150',
     tag: '8 tiles',
     description:
@@ -34,6 +33,9 @@ export const currentProducts: Product[] = [
     summary:
       'Bring circuits to life with light. Experiment with connections and see your ideas glow.',
     image: ledTileImage,
+    imageFit: 'contain',
+    price: '$TBD',
+    tag: '1 tile',
   },
   {
     slug: 'controller-tile',
@@ -41,6 +43,9 @@ export const currentProducts: Product[] = [
     summary:
       'Take the next step into coding. Program how your connected tiles behave and bring new ideas to life.',
     image: controllerTileImage,
+    imageFit: 'contain',
+    price: '$TBD',
+    tag: '1 tile',
   },
 ]
 
