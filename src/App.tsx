@@ -8,6 +8,7 @@ import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
 import Community from './pages/community';
 import Simulator from './pages/Simulator';
+import LessonLibrary from './pages/LessonLibrary';
 import Header from './components/Header';
 import Footer from './Footer';
 
@@ -23,6 +24,7 @@ function App() {
         <Route path="/products" element={<Products/>} />
         <Route path="/products/:slug" element={<ProductDetail/>} />
         <Route path="/education" element={<Education/>} />
+        <Route path="/lesson-plans" element={<LessonLibrary/>} />
         <Route path="/community" element={<Community/>} />
         <Route path="/pilot" element={<Pilot/>} />
         <Route path="/about" element={<About/>} />
