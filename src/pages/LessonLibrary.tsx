@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './lessonLibrary.css'
 import colorPatternPhoto from '../assets/lesson-color-pattern.jpg'
 
@@ -7,6 +8,7 @@ type Lesson = {
   description: string
   image: string
   imageAlt: string
+  to: string
 }
 
 const lessons: Lesson[] = [
@@ -17,6 +19,7 @@ const lessons: Lesson[] = [
       'Snap an LED tile to a controller. Make it light up, then build a red-and-blue blink pattern with simple blocks.',
     image: colorPatternPhoto,
     imageAlt: 'Hands holding a glowing NextTile LED tile in a dark room',
+    to: '/lesson-plans/light-up-a-color-pattern',
   },
 ]
 
@@ -27,7 +30,7 @@ export default function LessonLibrary() {
 
       <div className="lesson-list">
         {lessons.map((lesson) => (
-          <article key={lesson.title} className="lesson-card">
+          <Link key={lesson.title} to={lesson.to} className="lesson-card">
             <img className="lesson-image" src={lesson.image} alt={lesson.imageAlt} />
             <div className="lesson-body">
               <h2>{lesson.title}</h2>
@@ -38,7 +41,7 @@ export default function LessonLibrary() {
               </ul>
               <p>{lesson.description}</p>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </main>

@@ -28,6 +28,10 @@
   overflow: hidden;
   border-radius: 20px;
   background: var(--light-green, #80e9c1);
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
 }
 
@@ -84,6 +88,24 @@
   font-size: 22px;
   font-weight: 700;
   line-height: 1.6;
+}
+
+.lesson-card:hover,
+.lesson-card:focus-visible {
+  color: inherit;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(81, 39, 100, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-card {
+    transition: none;
+  }
+
+  .lesson-card:hover,
+  .lesson-card:focus-visible {
+    transform: none;
+  }
 }
 
 @media (max-width: 800px) {
