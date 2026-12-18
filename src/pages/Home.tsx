@@ -10,7 +10,6 @@ import controllerTile from '../assets/controller-tile.png'
 import outlineA from '../assets/tile-outline-a.svg'
 import outlineB from '../assets/tile-outline-b.svg'
 
-// hello
 const homeColumns = [
   {
     title: 'Learn By Building',
