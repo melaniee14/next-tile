@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import type { FormEvent } from 'react'
 import './pilot.css'
 import tilesPhoto from '../assets/pilot-prototype-tiles.jpg'
-import previewsImage from '../assets/pilot-digital-previews.png'
+import previewsImage from '../assets/edu-studio-blocks.png'
 import supportPhoto from '../assets/pilot-support.png'
 import heroPhoto from '../assets/pilot-hero.jpg'
 
@@ -22,6 +22,7 @@ type IncludedItem = {
   body: string
   image?: string
   imageAlt: string
+  contain?: boolean
 }
 
 const included: IncludedItem[] = [
@@ -35,7 +36,8 @@ const included: IncludedItem[] = [
     title: 'Digital Previews',
     body: 'Explore our simulator and coding studio as they develop, and share feedback on new features',
     image: previewsImage,
-    imageAlt: 'NextTile coding studio preview',
+    imageAlt: 'Coding blocks in NextTile Studio',
+    contain: true,
   },
   {
     title: 'Support & Collaboration',
@@ -137,7 +139,11 @@ export default function Pilot() {
           {included.map((item) => (
             <article key={item.title} className="pilot-card">
               <div className="pilot-card-image">
-                {item.image ? <img src={item.image} alt={item.imageAlt} /> : <ImageIcon />}
+                {item.image ? (
+                  <img className={item.contain ? 'pilot-card-image-contain' : undefined} src={item.image} alt={item.imageAlt} />
+                ) : (
+                  <ImageIcon />
+                )}
               </div>
               <div className="pilot-card-body">
                 <h3>{item.title}</h3>

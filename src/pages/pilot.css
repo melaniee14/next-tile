@@ -176,6 +176,11 @@
   object-fit: cover;
 }
 
+.pilot-card-image img.pilot-card-image-contain {
+  object-fit: contain;
+  background: #FFF;
+}
+
 .pilot-card-body {
   padding: 28px 20px 28px;
   text-align: center;
