@@ -2,9 +2,9 @@ import { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import './Footer.css'
 import logo from './assets/logo.svg'
+import linkedin from './assets/linkedin.svg'
+import x from './assets/x.svg'
 import instagram from './assets/instagram.svg'
-import facebook from './assets/facebook.svg'
-import mail from './assets/mail.svg'
 
 const navColumns = [
   {
@@ -26,16 +26,16 @@ const navColumns = [
   {
     title: 'Learn',
     links: [
-      { label: 'Studio', to: '/education' },
+      { label: 'Studio', to: '/simulator' },
       { label: 'Education', to: '/education' },
     ],
   },
 ]
 
 const socials = [
+  { label: 'LinkedIn', icon: linkedin, href: 'https://www.linkedin.com/company/nexttile/' },
+  { label: 'X', icon: x, href: 'https://x.com/nexttile' },
   { label: 'Instagram', icon: instagram, href: 'https://www.instagram.com/getnexttile' },
-  { label: 'Facebook', icon: facebook, href: '#' },
-  { label: 'Email', icon: mail, href: 'mailto:' },
 ]
 
 export default function Footer() {
@@ -51,7 +51,7 @@ export default function Footer() {
           <Link to="/" aria-label="home">
             <img src={logo} alt="NextTile" />
           </Link>
-          <Link to="/pilot" className="request-pilot">
+          <Link to="/pilot#contact" className="request-pilot">
             Request Pilot
           </Link>
         </div>
