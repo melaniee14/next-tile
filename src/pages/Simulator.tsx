@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './simulator.css'
 import logo from '../assets/logo-black.svg'
-import mascot from '../assets/mascot.png'
+import mascotStill from '../assets/sim-mascot.png'
+import mascotWebm from '../assets/sim-mascot.webm'
+import mascotMov from '../assets/sim-mascot.mov'
 import Footer from '../Footer'
 import { BLOCKS, Step, createStep, generateTileScript, maxTileUsed, parseTileScript, stepLine } from '../simulator/blocks'
 import { BlockPalette, BlockWorkspace } from '../simulator/BlockEditor'
@@ -352,8 +354,80 @@ function HubConsole({ lines }: { lines: string[] }) {
       <pre className="sim-console-output" ref={ref} aria-live="polite">
         {lines.length ? lines.join('\n') : <span className="sim-console-empty">Messages from the hub and your script show up here.</span>}
       </pre>
-      <img src={mascot} alt="" className="sim-mascot" />
+      <MascotHelper />
     </section>
+  )
+}
+
+function MascotHelper() {
+  const [playing, setPlaying] = useState(false)
+  const [open, setOpen] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const wrapRef = useRef<HTMLDivElement>(null)
+
+  function play() {
+    const video = videoRef.current
+    if (!video || !video.paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    video.currentTime = 0
+    video.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
+  }
+
+  function stop() {
+    const video = videoRef.current
+    if (video) video.pause()
+    setPlaying(false)
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onClick = (e: MouseEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('mousedown', onClick)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('mousedown', onClick)
+    }
+  }, [open])
+
+  return (
+    <div className="sim-mascot" ref={wrapRef}>
+      {open && (
+        <div className="sim-mascot-popup" role="dialog" aria-label="Studio helper">
+          <p>Coming soon! Our Studio helper is still learning.</p>
+          <button type="button" className="sim-mascot-close" aria-label="Close" onClick={() => setOpen(false)}>
+            ×
+          </button>
+        </div>
+      )}
+      <button
+        type="button"
+        className="sim-mascot-button"
+        aria-label="Studio helper (coming soon)"
+        aria-expanded={open}
+        onMouseEnter={play}
+        onMouseLeave={stop}
+        onFocus={play}
+        onBlur={stop}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <img className={`sim-mascot-still${playing ? ' is-hidden' : ''}`} src={mascotStill} alt="" />
+        <video
+          ref={videoRef}
+          className={`sim-mascot-video${playing ? '' : ' is-hidden'}`}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src={mascotMov} type='video/quicktime; codecs="hvc1"' />
+          <source src={mascotWebm} type="video/webm" />
+        </video>
+      </button>
+    </div>
   )
 }
 
