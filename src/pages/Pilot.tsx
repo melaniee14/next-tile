@@ -7,6 +7,16 @@ import previewsImage from '../assets/pilot-digital-previews.png'
 import supportPhoto from '../assets/pilot-support.png'
 import heroPhoto from '../assets/pilot-hero.jpg'
 
+const ZOHO_URL = 'https://crm.zoho.com/crm/WebToLeadForm'
+const ZOHO_FIELDS = {
+  xnQsjsdp: 'fdbbc3d60f0e7a85a0a5c93e53ed5b2f82da0a7fe84094150dc42ff04eacaede',
+  zc_gad: '',
+  xmIwtLD: '40670f7a3071d05729e1e78a5f385114f9006939e55f0ac8ba2d7aee0df5b71ee69741f792800bdf4f6a230f8dd4167d',
+  actionType: 'TGVhZHM=',
+  returnURL: 'null',
+  'Lead Source': 'Pilot Request',
+}
+
 type IncludedItem = {
   title: string
   body: string
@@ -71,11 +81,29 @@ export default function Pilot() {
     return () => cancelAnimationFrame(frame)
   }, [location.hash, location.key])
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    // send the form data somewhere
-    event.currentTarget.reset()
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const form = event.currentTarget
+    const data = new FormData(form)
+    if (data.get('aG9uZXlwb3Q')) return
+
+    const body = new URLSearchParams(ZOHO_FIELDS)
+    body.append('Last Name', String(data.get('name') ?? ''))
+    body.append('Email', String(data.get('email') ?? ''))
+    body.append('Company', String(data.get('school') ?? ''))
+    body.append('Description', String(data.get('message') ?? ''))
+    body.append('aG9uZXlwb3Q', '')
+
+    setStatus('sending')
+    try {
+      await fetch(ZOHO_URL, { method: 'POST', mode: 'no-cors', body })
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
   }
 
   function scrollToForm() {
@@ -128,9 +156,14 @@ export default function Pilot() {
             <input type="email" name="email" placeholder="Email" aria-label="Email" required />
             <input type="text" name="school" placeholder="School" aria-label="School" required />
             <textarea name="message" placeholder="Message (Optional)" aria-label="Message" rows={4} />
-            <button type="submit" className="pilot-submit">
-              Submit
+            <input type="text" name="aG9uZXlwb3Q" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden />
+            <button type="submit" className="pilot-submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Submit'}
             </button>
+            <p className="pilot-form-status" role="status">
+              {status === 'sent' && 'Thanks! We’ll be in touch soon.'}
+              {status === 'error' && 'Something went wrong, please email hello@getnexttile.com'}
+            </p>
           </form>
         </div>
       </section>

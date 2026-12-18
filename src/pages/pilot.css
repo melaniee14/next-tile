@@ -237,6 +237,29 @@
   color: #a8a8a8;
 }
 
+.pilot-form input[hidden] {
+  display: none;
+}
+
+.pilot-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.pilot-form-status {
+  min-height: 24px;
+  margin: 0;
+  font-family: Lexend, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: right;
+}
+
+.pilot-form-status:empty {
+  display: none;
+}
+
 .pilot-form input:focus,
 .pilot-form textarea:focus {
   outline: 2px solid var(--pilot-purple);
