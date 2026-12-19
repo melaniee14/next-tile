@@ -204,6 +204,7 @@
 
 .green-background {
   display: flex;
+  justify-content: center;
   align-items: center;
   min-height: 596px;
   padding: 0 70px;
@@ -268,10 +269,10 @@
 
 .green-background-text h2 {
   margin: 0;
-  font-family: Alexandria, sans-serif;
-  font-size: 40px;
-  font-weight: 700;
-  line-height: normal;
+  font-family: Lexend, sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 50px;
 }
 
 .green-background-text p {
