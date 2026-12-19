@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import "./Home.css"
 import hero from '../assets/hero.jpg'
-import tile from '../assets/tile.png'
-import animation from '../assets/animation-h264.mp4'
+import tile from '../assets/small-tiles.jpg'
+import animation from '../assets/home-animation.mp4'
 import starterKit from '../assets/starter-kit.jpg'
 import ledTile from '../assets/led-tile.png'
 import controllerTile from '../assets/controller-tile.png'
@@ -107,7 +107,7 @@ export default function Home() {
       <div className="green-background">
         <div className="tile-and-text">
           <div className="tile-image">
-            <img src={tile} alt="NextTile LED tile" />
+            <img src={tile} alt="NextTile controller tile with its screen saying Hello!" />
           </div>
           <div className="green-background-text">
             <h2>Small Tiles. <br /> Big Possibilities.</h2>
