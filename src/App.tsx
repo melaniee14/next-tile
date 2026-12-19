@@ -1,5 +1,7 @@
 import './App.css'
+import { useEffect } from 'react'
 import { Routes, Route, useLocation } from "react-router-dom";
+import { findProduct } from './pages/productData'
 import Home from './pages/Home';
 import Pilot from './pages/Pilot';
 import Education from './pages/Education';
@@ -13,9 +15,28 @@ import LessonExample from './pages/LessonExample';
 import Header from './components/Header';
 import Footer from './Footer';
 
+const PAGE_TITLES: Record<string, string> = {
+  '/': 'Home',
+  '/products': 'Products',
+  '/education': 'Education',
+  '/lesson-plans': 'Lesson Plans',
+  '/lesson-plans/light-up-a-color-pattern': 'Light Up a Color Pattern',
+  '/community': 'Community',
+  '/pilot': 'Pilot Program',
+  '/about': 'About',
+  '/simulator': 'Studio',
+}
+
 function App() {
+  const { pathname } = useLocation()
   // The Studio (simulator) has its own top bar and controls its own footer.
-  const isStudio = useLocation().pathname.startsWith('/simulator')
+  const isStudio = pathname.startsWith('/simulator')
+
+  useEffect(() => {
+    const product = pathname.startsWith('/products/') ? findProduct(pathname.split('/')[2]) : undefined
+    const name = PAGE_TITLES[pathname] ?? product?.name
+    document.title = name ? `${name} | NextTile` : 'NextTile'
+  }, [pathname])
 
   return (
     <div id="page">
